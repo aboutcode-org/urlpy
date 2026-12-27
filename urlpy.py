@@ -198,6 +198,9 @@ class URL(object):
 
     def __str__(self):
         netloc = self.host or ''
+        # urlparse strips the brackets from an IPv6 hostname.
+        if ':' in netloc and not netloc.startswith('['):
+            netloc = '[{}]'.format(netloc)
         if self.port:
             netloc += (':' + str(self.port))
 

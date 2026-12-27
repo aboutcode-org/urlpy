@@ -614,3 +614,11 @@ def test_string_url():
     assert isinstance(parsed.query, (str, unicode,))
     assert isinstance(parsed.fragment, (str, unicode,))
     assert isinstance(parsed.userinfo, (str, unicode,))
+
+
+def test_ipv6_authority_round_trip():
+    for value in ('http://[::1]/', 'https://[2001:db8::1]:8443/a?q=1',
+                  'http://user@[::1]:8080/'):
+        parsed = url.parse(value)
+        assert_equal(str(parsed), value)
+        assert_equal(url.parse(str(parsed)).host, parsed.host)
