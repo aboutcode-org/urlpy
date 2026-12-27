@@ -468,7 +468,9 @@ def test_remove_default_port():
     examples = [
         ('http://foo.com:80/'  , 'http://foo.com/'),
         ('https://foo.com:443/', 'https://foo.com/'),
-        ('http://foo.com:8080/', 'http://foo.com:8080/')
+        ('http://foo.com:8080/', 'http://foo.com:8080/'),
+        ('ftp://foo.com:21/'   , 'ftp://foo.com:21/'),
+        ('svn://foo.com:3690/repo', 'svn://foo.com:3690/repo')
     ]
 
     for query, result in examples:
