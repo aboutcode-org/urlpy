@@ -284,7 +284,7 @@ class URL(object):
 
     def remove_default_port(self):
         '''If a port is provided an is the default, remove it.'''
-        if self.port and self.scheme and (self.port == PORTS[self.scheme]):
+        if self.port and self.scheme and (self.port == PORTS.get(self.scheme)):
             self.port = None
         return self
 
